@@ -1,4 +1,3 @@
-import { exit } from "process";
 import { State } from "./state.js";
 
 export async function commandMapBack(state: State) {

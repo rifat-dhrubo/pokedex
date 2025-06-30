@@ -19,6 +19,7 @@ export async function startREPL(state: State) {
     }
 
     const commandName = words[0];
+    const args = words.slice(1);
     const command = commands[commandName];
     if (!command) {
       console.log(
@@ -28,7 +29,7 @@ export async function startREPL(state: State) {
       return;
     }
     try {
-      await command.callback(state);
+      await command.callback(state, ...args);
     } catch (error) {
       if (error instanceof Error) {
         console.log(error.message);
