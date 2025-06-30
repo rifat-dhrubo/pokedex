@@ -2,6 +2,7 @@ import { createInterface } from "node:readline";
 
 import { stdin, stdout } from "process";
 import { getCommands } from "./command_regsitry.js";
+import { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
   return input
@@ -11,12 +12,8 @@ export function cleanInput(input: string): string[] {
     .filter((word) => word !== "");
 }
 
-export function startREPL(input = stdin, output = stdout, prompt = "") {
-  const rl = createInterface({
-    input,
-    output,
-    prompt: "pokedex >",
-  });
+export function startREPL(state: State) {
+  const { readLine: rl, commands } = state;
 
   rl.on("line", async (input) => {
     const words = cleanInput(input);
@@ -25,7 +22,6 @@ export function startREPL(input = stdin, output = stdout, prompt = "") {
       return;
     }
 
-    const commands = getCommands();
     const commandName = words[0];
     const command = commands[commandName];
     if (!command) {
@@ -36,7 +32,7 @@ export function startREPL(input = stdin, output = stdout, prompt = "") {
       return;
     }
     try {
-      command.callback(commands);
+      command.callback(state);
     } catch (error) {
       if (error instanceof Error) {
         console.log(error.message);
