@@ -1,8 +1,8 @@
 import { stdin, stdout } from "process";
 import { createInterface, type Interface } from "readline";
 import { getCommands } from "./commands.js";
-import { _ } from "vitest/dist/chunks/reporters.d.BFLkQcL6";
 import { PokeAPI } from "./pokeapi.js";
+import { Cache } from "./pokecache.js";
 
 export type CLICommand = {
   name: string;
@@ -19,7 +19,8 @@ export type State = {
 };
 
 export function initState(): State {
-  const pokeApi = new PokeAPI();
+  const cache = new Cache(20000);
+  const pokeApi = new PokeAPI(cache);
   const rl = createInterface({
     input: stdin,
     output: stdout,

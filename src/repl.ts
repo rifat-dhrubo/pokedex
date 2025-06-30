@@ -1,7 +1,3 @@
-import { createInterface } from "node:readline";
-
-import { stdin, stdout } from "process";
-import { getCommands } from "./commands.js";
 import { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
