@@ -1,7 +1,7 @@
 import { createInterface } from "node:readline";
 
 import { stdin, stdout } from "process";
-import { getCommands } from "./command_regsitry.js";
+import { getCommands } from "./commands.js";
 import { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
@@ -12,7 +12,7 @@ export function cleanInput(input: string): string[] {
     .filter((word) => word !== "");
 }
 
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
   const { readLine: rl, commands } = state;
 
   rl.on("line", async (input) => {
@@ -32,7 +32,7 @@ export function startREPL(state: State) {
       return;
     }
     try {
-      command.callback(state);
+      await command.callback(state);
     } catch (error) {
       if (error instanceof Error) {
         console.log(error.message);
