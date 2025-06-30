@@ -2,16 +2,7 @@
 > pokedex@1.0.0 dev
 > npx tsc && node dist/main.js
 
-Exploring pastoria-city-area...
+Throwing a Pokeball at squirtle...
 Found Pokemon:
-tentacool
-tentacruel
-magikarp
-gyarados
-remoraid
-octillery
-wingull
-pelipper
-shellos
-gastrodon
+squirtle escaped!
 pokedex >Closing the Pokedex... Goodbye!

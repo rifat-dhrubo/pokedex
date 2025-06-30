@@ -1,3 +1,4 @@
+import { Pokemon } from "./type.js";
 import { Cache } from "./pokecache.js";
 
 export class PokeAPI {
@@ -58,6 +59,32 @@ export class PokeAPI {
     } catch (error) {
       throw new Error(
         `Error fetching location '${locationName}': ${(error as Error).message}`
+      );
+    }
+  }
+
+  async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${pokemonName}`;
+    const cacheEntry = this.#cache.get<Pokemon>(url);
+    if (cacheEntry != null) {
+      return cacheEntry;
+    }
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        mode: "cors",
+      });
+
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+
+      const data = (await response.json()) as Pokemon;
+      this.#cache.add(url, data);
+      return data;
+    } catch (error) {
+      throw new Error(
+        `Error fetching Pokemon '${pokemonName}': ${(error as Error).message}`
       );
     }
   }
